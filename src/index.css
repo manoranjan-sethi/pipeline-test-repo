@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg-1: #0f172a; /* slate-900 */
+  --bg-2: #0b1220;
+}
+
+/* glowing particle */
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0.95;
+  transform: translate(-50%, -50%);
+  animation: particle 700ms ease-out forwards;
+}
+@keyframes particle {
+  to { transform: translate(-50%, -150%) scale(0.1); opacity: 0; }
+}
+
+/* ripple */
+.ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.15);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 600ms ease-out forwards;
+}
+@keyframes ripple {
+  to { transform: translate(-50%, -50%) scale(12); opacity: 0; }
+}
+
+/* utility for smooth number transitions */
+.count-smooth { display:inline-block; }
